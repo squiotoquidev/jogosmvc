@@ -1,0 +1,50 @@
+﻿@model JogosMVC.Models.Usuario
+
+@{
+    ViewData["Title"] = "Excluir Usuário";
+    bool ehUsuarioLogado = ViewBag.EhUsuarioLogado == true;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="mk-panel mk-panel-red p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="p-3" style="background-color: var(--mk-red); color: var(--mk-white); border: 2px solid #FFF;">
+                    <i class="bi bi-person-x-fill fs-2"></i>
+                </div>
+                <div>
+                    <h2 class="text-white mb-0">Excluir Usuário</h2>
+                    <span class="mk-sticker mk-sticker-black py-1 px-2" style="font-size: 0.72rem;">REMOÇÃO DE ACESSO</span>
+                </div>
+            </div>
+
+            @if (ehUsuarioLogado)
+            {
+                <div class="alert alert-mk-danger mb-4">
+                    <i class="bi bi-shield-exclamation me-2"></i>
+                    Este é o usuário com o qual você está logado e ele não pode ser excluído.
+                </div>
+            }
+            else
+            {
+                <p class="fw-bold text-white">Tem certeza de que deseja excluir este usuário permanentemente?</p>
+            }
+
+            <div class="p-3 mb-4" style="background-color: #000; border: 2px solid var(--mk-yellow);">
+                <span class="mk-sticker mk-sticker-pink py-1 px-2 mb-2">ID #@Model.Id</span>
+                <div class="fs-5 font-display text-white text-break">@Model.Email</div>
+            </div>
+
+            <form asp-action="Delete" method="post" class="d-flex gap-3">
+                <input type="hidden" asp-for="Id" />
+                @if (!ehUsuarioLogado)
+                {
+                    <button type="submit" class="btn btn-mk-danger">
+                        <i class="bi bi-trash-fill"></i> Confirmar Exclusão
+                    </button>
+                }
+                <a class="btn btn-mk-ghost" asp-action="Index">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>

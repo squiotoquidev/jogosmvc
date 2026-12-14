@@ -1,0 +1,64 @@
+﻿@model IEnumerable<JogosMVC.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Usuários";
+}
+
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+    <div>
+        <span class="mk-sticker mk-sticker-cyan mb-2 mk-tilt-left">CONTROLE DE ACESSO</span>
+        <h1 class="text-white mb-0">Administrar Usuários</h1>
+    </div>
+    <a class="btn btn-mk-yellow" asp-action="Create">
+        <i class="bi bi-person-plus-fill"></i> Novo Usuário
+    </a>
+</div>
+
+<div class="mk-panel mk-panel-pink overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-mk align-middle">
+            <thead>
+                <tr>
+                    <th style="width:95px">ID</th>
+                    <th>E-mail</th>
+                    <th class="text-end" style="width:290px">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var usuario in Model)
+                {
+                    <tr>
+                        <td><span class="mk-sticker mk-sticker-black py-1 px-2">#@usuario.Id</span></td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-person-square fs-5 text-warning"></i>
+                                <span class="fw-bold text-white">@usuario.Email</span>
+                            </div>
+                        </td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-2">
+                                <a class="btn btn-sm btn-mk-ghost" asp-action="Details" asp-route-id="@usuario.Id">
+                                    <i class="bi bi-eye-fill"></i> Detalhes
+                                </a>
+                                <a class="btn btn-sm btn-mk-cyan" asp-action="Edit" asp-route-id="@usuario.Id">
+                                    <i class="bi bi-pencil-fill"></i> Editar
+                                </a>
+                                <a class="btn btn-sm btn-mk-danger" asp-action="Delete" asp-route-id="@usuario.Id">
+                                    <i class="bi bi-trash-fill"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="3" class="text-center py-5 text-white fw-bold">
+                            Nenhum usuário cadastrado.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

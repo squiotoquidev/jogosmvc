@@ -1,0 +1,539 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+    --mk-black: #000000;
+    --mk-dark: #0D0D12;
+    --mk-surface: #14141C;
+    --mk-yellow: #FFE600;
+    --mk-pink: #FF4791;
+    --mk-red: #FF3B1D;
+    --mk-blue: #3D42FF;
+    --mk-cyan: #38D4F2;
+    --mk-white: #FFFFFF;
+    --mk-border: 3px solid #000000;
+    --mk-shadow: 6px 6px 0px #000000;
+    --mk-shadow-yellow: 6px 6px 0px var(--mk-yellow);
+    --mk-shadow-pink: 6px 6px 0px var(--mk-pink);
+    --mk-shadow-cyan: 6px 6px 0px var(--mk-cyan);
+}
+
+html {
+    font-size: 15px;
+    min-height: 100%;
+}
+
+body {
+    background-color: var(--mk-black);
+    color: var(--mk-white);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Pixels / Confetes geométricos flutuando no fundo preto */
+.mk-confetti-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(var(--mk-yellow) 3px, transparent 3px),
+        radial-gradient(var(--mk-pink) 3px, transparent 3px),
+        radial-gradient(var(--mk-cyan) 3px, transparent 3px),
+        radial-gradient(var(--mk-red) 3px, transparent 3px),
+        radial-gradient(var(--mk-blue) 3px, transparent 3px);
+    background-size: 240px 240px, 310px 310px, 290px 290px, 370px 370px, 410px 410px;
+    background-position: 15px 25px, 110px 85px, 60px 190px, 200px 40px, 150px 150px;
+    opacity: 0.7;
+}
+
+header, .container, footer {
+    position: relative;
+    z-index: 1;
+}
+
+h1, h2, h3, h4, h5, .font-display {
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+/* Padrão de listras verticais da referência */
+.mk-stripes-blue {
+    background: repeating-linear-gradient(
+        90deg,
+        var(--mk-blue),
+        var(--mk-blue) 8px,
+        #2226B8 8px,
+        #2226B8 16px
+    );
+}
+
+.mk-stripes-red {
+    background: repeating-linear-gradient(
+        90deg,
+        var(--mk-red),
+        var(--mk-red) 8px,
+        #C9260E 8px,
+        #C9260E 16px
+    );
+}
+
+.mk-stripes-pink {
+    background: repeating-linear-gradient(
+        90deg,
+        var(--mk-pink),
+        var(--mk-pink) 8px,
+        #D62B70 8px,
+        #D62B70 16px
+    );
+}
+
+/* Logo escalonado estilo M K */
+.mk-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 2px;
+}
+
+.mk-brand-tile {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.25rem;
+    line-height: 1;
+    padding: 0.38rem 0.55rem;
+    border: 2px solid var(--mk-black);
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.mk-brand-tile.tile-1 {
+    background-color: var(--mk-yellow);
+    color: var(--mk-black);
+    transform: rotate(-4deg) translateY(-3px);
+}
+
+.mk-brand-tile.tile-2 {
+    background-color: var(--mk-pink);
+    color: var(--mk-black);
+    transform: rotate(3deg) translateY(3px);
+}
+
+.mk-brand-tile.tile-3 {
+    background-color: var(--mk-cyan);
+    color: var(--mk-black);
+    transform: rotate(-2deg) translateY(-2px);
+    font-size: 0.85rem;
+    padding: 0.28rem 0.42rem;
+}
+
+.mk-brand-logo:hover .mk-brand-tile {
+    transform: rotate(0deg) translateY(0);
+}
+
+/* Navbar */
+.navbar-mk {
+    background-color: var(--mk-black) !important;
+    border-bottom: 3px solid var(--mk-yellow);
+    z-index: 1030;
+}
+
+.nav-link-mk {
+    color: var(--mk-white) !important;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.5rem 0.9rem !important;
+    border: 2px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.nav-link-mk:hover, .nav-link-mk.active {
+    background-color: var(--mk-yellow);
+    color: var(--mk-black) !important;
+    border-color: var(--mk-black);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px var(--mk-pink);
+}
+
+.user-pill-mk {
+    background-color: var(--mk-cyan);
+    color: var(--mk-black);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.35rem 0.85rem;
+    border: 2px solid var(--mk-black);
+    box-shadow: 3px 3px 0px var(--mk-yellow);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+/* Sticker / Tarja Tipográfica */
+.mk-sticker {
+    background-color: var(--mk-yellow);
+    color: var(--mk-black);
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border: 2px solid var(--mk-black);
+    display: inline-block;
+    line-height: 1.1;
+}
+
+.mk-sticker-black {
+    background-color: var(--mk-black);
+    color: var(--mk-yellow);
+    border: 2px solid var(--mk-yellow);
+}
+
+.mk-sticker-pink {
+    background-color: var(--mk-pink);
+    color: var(--mk-black);
+}
+
+.mk-sticker-cyan {
+    background-color: var(--mk-cyan);
+    color: var(--mk-black);
+}
+
+.mk-tilt-left { transform: rotate(-2deg); }
+.mk-tilt-right { transform: rotate(2deg); }
+
+/* Hero Color-Block Geométrico */
+.hero-mk {
+    background-color: var(--mk-yellow);
+    color: var(--mk-black);
+    border: 4px solid var(--mk-white);
+    box-shadow: 10px 10px 0px var(--mk-pink);
+    position: relative;
+    overflow: hidden;
+    padding: 2.5rem 2rem;
+}
+
+.hero-mk::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: 0;
+    bottom: 0;
+    width: 38%;
+    background: linear-gradient(180deg, var(--mk-pink) 0%, var(--mk-pink) 62%, var(--mk-red) 62%, var(--mk-red) 100%);
+    transform: skewX(-14deg);
+    border-left: 4px solid var(--mk-black);
+    z-index: 0;
+}
+
+.hero-mk > .row {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-counter-box {
+    background-color: var(--mk-black);
+    color: var(--mk-white);
+    border: 3px solid var(--mk-white);
+    box-shadow: 6px 6px 0px var(--mk-cyan);
+    padding: 1.1rem 1.4rem;
+    transform: rotate(2deg);
+}
+
+/* Cards de Jogos Color-Blocked */
+.mk-game-card {
+    border: 3px solid var(--mk-white);
+    background-color: var(--mk-surface);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.mk-game-card:hover {
+    transform: translate(-4px, -4px);
+}
+
+.mk-theme-0 { background-color: var(--mk-pink); color: var(--mk-black); box-shadow: 6px 6px 0px var(--mk-yellow); }
+.mk-theme-1 { background-color: var(--mk-blue); color: var(--mk-white); box-shadow: 6px 6px 0px var(--mk-cyan); }
+.mk-theme-2 { background-color: var(--mk-cyan); color: var(--mk-black); box-shadow: 6px 6px 0px var(--mk-red); }
+.mk-theme-3 { background-color: var(--mk-yellow); color: var(--mk-black); box-shadow: 6px 6px 0px var(--mk-pink); }
+.mk-theme-4 { background-color: var(--mk-red); color: var(--mk-white); box-shadow: 6px 6px 0px var(--mk-yellow); }
+
+.mk-game-card:hover.mk-theme-0 { box-shadow: 10px 10px 0px var(--mk-yellow); }
+.mk-game-card:hover.mk-theme-1 { box-shadow: 10px 10px 0px var(--mk-cyan); }
+.mk-game-card:hover.mk-theme-2 { box-shadow: 10px 10px 0px var(--mk-red); }
+.mk-game-card:hover.mk-theme-3 { box-shadow: 10px 10px 0px var(--mk-pink); }
+.mk-game-card:hover.mk-theme-4 { box-shadow: 10px 10px 0px var(--mk-yellow); }
+
+.mk-card-artwork {
+    height: 145px;
+    background-color: var(--mk-black);
+    border-bottom: 3px solid var(--mk-black);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.mk-card-artwork .geo-shape {
+    width: 110px;
+    height: 110px;
+    border-radius: 55px 55px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--mk-white);
+    transform: translateY(14px);
+    transition: transform 0.25s ease;
+}
+
+.mk-game-card:hover .geo-shape {
+    transform: translateY(6px) scale(1.06);
+}
+
+.mk-card-artwork i {
+    font-size: 2.8rem;
+    color: var(--mk-black);
+}
+
+.mk-card-footer-strip {
+    height: 14px;
+    border-top: 3px solid var(--mk-black);
+}
+
+/* Containers Administrativos & Formulários */
+.mk-panel {
+    background-color: var(--mk-dark);
+    border: 3px solid var(--mk-white);
+    box-shadow: 8px 8px 0px var(--mk-yellow);
+}
+
+.mk-panel-pink { box-shadow: 8px 8px 0px var(--mk-pink); }
+.mk-panel-cyan { box-shadow: 8px 8px 0px var(--mk-cyan); }
+.mk-panel-red  { box-shadow: 8px 8px 0px var(--mk-red); }
+
+/* Botões Neobrutalistas */
+.btn-mk-yellow {
+    background-color: var(--mk-yellow);
+    color: var(--mk-black);
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    border: 2px solid var(--mk-black);
+    border-radius: 0;
+    padding: 0.65rem 1.25rem;
+    box-shadow: 4px 4px 0px var(--mk-white);
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.btn-mk-yellow:hover {
+    background-color: var(--mk-pink);
+    color: var(--mk-black);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--mk-yellow);
+}
+
+.btn-mk-pink {
+    background-color: var(--mk-pink);
+    color: var(--mk-black);
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    border: 2px solid var(--mk-black);
+    border-radius: 0;
+    padding: 0.6rem 1.15rem;
+    box-shadow: 4px 4px 0px var(--mk-yellow);
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.btn-mk-pink:hover {
+    background-color: var(--mk-cyan);
+    color: var(--mk-black);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--mk-pink);
+}
+
+.btn-mk-cyan {
+    background-color: var(--mk-cyan);
+    color: var(--mk-black);
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    border: 2px solid var(--mk-black);
+    border-radius: 0;
+    padding: 0.5rem 0.95rem;
+    box-shadow: 3px 3px 0px var(--mk-white);
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.btn-mk-cyan:hover {
+    background-color: var(--mk-yellow);
+    color: var(--mk-black);
+    transform: translate(-2px, -2px);
+}
+
+.btn-mk-ghost {
+    background-color: var(--mk-black);
+    color: var(--mk-white);
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    border: 2px solid var(--mk-white);
+    border-radius: 0;
+    padding: 0.5rem 0.95rem;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.btn-mk-ghost:hover {
+    background-color: var(--mk-white);
+    color: var(--mk-black);
+}
+
+.btn-mk-danger {
+    background-color: var(--mk-red);
+    color: var(--mk-white);
+    font-family: 'Archivo Black', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    border: 2px solid var(--mk-black);
+    border-radius: 0;
+    padding: 0.5rem 0.95rem;
+    box-shadow: 3px 3px 0px var(--mk-white);
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.btn-mk-danger:hover {
+    background-color: #ff1e00;
+    color: var(--mk-yellow);
+    transform: translate(-2px, -2px);
+}
+
+/* Inputs e Formulários */
+.form-label-mk {
+    background-color: var(--mk-yellow);
+    color: var(--mk-black);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.form-control-mk {
+    background-color: var(--mk-black) !important;
+    color: var(--mk-white) !important;
+    border: 3px solid var(--mk-white) !important;
+    border-radius: 0 !important;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    box-shadow: 4px 4px 0px var(--mk-blue);
+    transition: all 0.15s ease;
+}
+
+.form-control-mk:focus {
+    border-color: var(--mk-yellow) !important;
+    box-shadow: 5px 5px 0px var(--mk-pink) !important;
+    outline: none;
+}
+
+/* Tabelas Administrativas */
+.table-mk {
+    --bs-table-bg: var(--mk-dark);
+    --bs-table-color: var(--mk-white);
+    --bs-table-border-color: rgba(255, 255, 255, 0.2);
+    margin-bottom: 0;
+}
+
+.table-mk thead th {
+    background-color: var(--mk-blue);
+    color: var(--mk-white);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 3px solid var(--mk-white);
+    padding: 1rem 1.25rem;
+}
+
+.table-mk tbody td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.table-mk tbody tr:hover {
+    background-color: #1D1D2B;
+}
+
+/* Alertas */
+.alert-mk-success {
+    background-color: var(--mk-cyan);
+    color: var(--mk-black);
+    font-weight: 700;
+    border: 3px solid var(--mk-white);
+    border-radius: 0;
+    box-shadow: 6px 6px 0px var(--mk-yellow);
+}
+
+.alert-mk-danger {
+    background-color: var(--mk-red);
+    color: var(--mk-white);
+    font-weight: 700;
+    border: 3px solid var(--mk-white);
+    border-radius: 0;
+    box-shadow: 6px 6px 0px var(--mk-yellow);
+}
+
+/* Rodapé */
+.footer-mk {
+    background-color: var(--mk-black);
+    border-top: 3px solid var(--mk-pink);
+    color: var(--mk-white);
+    font-size: 0.88rem;
+}
+
+.footer-mk a {
+    color: var(--mk-yellow);
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.footer-mk a:hover {
+    color: var(--mk-cyan);
+    text-decoration: underline;
+}
+
+@media (max-width: 991.98px) {
+    .hero-mk::after {
+        display: none;
+    }
+}

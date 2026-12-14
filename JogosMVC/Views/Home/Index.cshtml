@@ -1,0 +1,150 @@
+﻿@model IEnumerable<JogosMVC.Models.Jogo>
+
+@{
+    ViewData["Title"] = "Vitrine de Jogos";
+    var totalJogos = Model?.Count() ?? 0;
+    var plataformas = Model?.Select(j => j.Plataforma).Distinct().OrderBy(p => p).ToList() ?? new List<string>();
+    var index = 0;
+}
+
+<div class="hero-mk mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <div class="mb-3">
+                <span class="mk-sticker mk-sticker-black mk-tilt-left">
+                    <i class="bi bi-stars"></i> CATÁLOGO OFICIAL 2026
+                </span>
+            </div>
+            <h1 class="display-5 fw-bold mb-3" style="color: #000; line-height: 1.05;">
+                EXPLORE NOSSA COLEÇÃO DE JOGOS
+            </h1>
+            <p class="fw-bold mb-0" style="color: #111; max-width: 560px; font-size: 1.05rem;">
+                Descubra os títulos cadastrados na plataforma. Filtre por console ou pesquise pelo nome para encontrar seu próximo game!
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <div class="d-inline-flex align-items-center gap-3 hero-counter-box">
+                <div class="p-3" style="background-color: var(--mk-yellow); color: var(--mk-black); border: 2px solid #000;">
+                    <i class="bi bi-controller fs-2"></i>
+                </div>
+                <div class="text-start">
+                    <div class="fs-2 font-display" style="color: var(--mk-yellow); line-height: 1;">@totalJogos</div>
+                    <div class="small fw-bold text-uppercase">Jogos Ativos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="row g-3 mb-4 align-items-center">
+        <div class="col-md-5">
+            <div class="position-relative">
+                <i class="bi bi-search position-absolute top-50 translate-middle-y ms-3 text-warning fs-5"></i>
+                <input type="text" id="buscaVitrine" class="form-control form-control-mk ps-5" placeholder="BUSCAR JOGO PELO NOME..." />
+            </div>
+        </div>
+        <div class="col-md-7 d-flex flex-wrap gap-2 justify-content-md-end" id="filtrosPlataforma">
+            <button type="button" class="btn btn-mk-yellow filtro-btn active" data-plat="TODOS">TODOS</button>
+            @foreach (var plat in plataformas)
+            {
+                <button type="button" class="btn btn-mk-ghost filtro-btn" data-plat="@plat">@plat</button>
+            }
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="gridJogos">
+        @foreach (var jogo in Model)
+        {
+            var themeIdx = index % 5;
+            var stripeClass = (index % 3 == 0) ? "mk-stripes-blue" : (index % 3 == 1 ? "mk-stripes-red" : "mk-stripes-pink");
+            var shapeBg = (themeIdx == 0) ? "var(--mk-yellow)" : (themeIdx == 1 ? "var(--mk-pink)" : (themeIdx == 2 ? "var(--mk-yellow)" : (themeIdx == 3 ? "var(--mk-cyan)" : "var(--mk-yellow)")));
+            index++;
+
+            var iconClass = "bi-controller";
+            var pLower = (jogo.Plataforma ?? "").ToLower();
+            if (pLower.Contains("pc")) { iconClass = "bi-pc-display"; }
+            else if (pLower.Contains("playstation") || pLower.Contains("ps")) { iconClass = "bi-playstation"; }
+            else if (pLower.Contains("xbox")) { iconClass = "bi-xbox"; }
+            else if (pLower.Contains("nintendo") || pLower.Contains("switch")) { iconClass = "bi-nintendo-switch"; }
+            else if (pLower.Contains("mobile")) { iconClass = "bi-phone-fill"; }
+
+            <div class="col item-jogo" data-nome="@jogo.Nome.ToLower()" data-plataforma="@jogo.Plataforma">
+                <div class="mk-game-card mk-theme-@themeIdx">
+                    <div class="mk-card-artwork">
+                        <span class="mk-sticker mk-sticker-black position-absolute top-0 start-0 m-2 py-1 px-2" style="font-size: 0.72rem;">
+                            #@jogo.Id
+                        </span>
+                        <div class="geo-shape" style="background-color: @shapeBg;">
+                            <i class="bi @iconClass"></i>
+                        </div>
+                    </div>
+
+                    <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div class="mb-3">
+                            <span class="mk-sticker mk-sticker-black py-1 px-2 mk-tilt-left" style="font-size: 0.72rem;">
+                                <i class="bi @iconClass me-1"></i> @jogo.Plataforma
+                            </span>
+                        </div>
+                        <h5 class="font-display mb-0" style="font-size: 1.15rem; line-height: 1.2;">
+                            @jogo.Nome
+                        </h5>
+                    </div>
+
+                    <div class="mk-card-footer-strip @stripeClass"></div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="mk-panel p-5 text-center">
+        <span class="mk-sticker mk-sticker-pink mb-3 mk-tilt-left">VITRINE VAZIA</span>
+        <h3 class="text-white mb-2">NENHUM JOGO CADASTRADO AINDA</h3>
+        <p class="mb-4" style="color: #CCC;">Assim que os jogos forem adicionados no painel administrativo, eles aparecerão aqui.</p>
+        <a class="btn btn-mk-yellow" asp-controller="Conta" asp-action="Login">
+            <i class="bi bi-box-arrow-in-right"></i> Acessar Painel Admin
+        </a>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const inputBusca = document.getElementById('buscaVitrine');
+            const botoesFiltro = document.querySelectorAll('.filtro-btn');
+            const cards = document.querySelectorAll('.item-jogo');
+            let platAtual = 'TODOS';
+
+            function filtrar() {
+                const termo = (inputBusca?.value || '').toLowerCase().trim();
+                cards.forEach(card => {
+                    const nome = card.dataset.nome || '';
+                    const plat = card.dataset.plataforma || '';
+                    const bateNome = nome.includes(termo);
+                    const batePlat = (platAtual === 'TODOS' || plat === platAtual);
+                    card.style.display = (bateNome && batePlat) ? '' : 'none';
+                });
+            }
+
+            if (inputBusca) {
+                inputBusca.addEventListener('input', filtrar);
+            }
+
+            botoesFiltro.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    botoesFiltro.forEach(b => {
+                        b.classList.remove('btn-mk-yellow', 'active');
+                        b.classList.add('btn-mk-ghost');
+                    });
+                    this.classList.remove('btn-mk-ghost');
+                    this.classList.add('btn-mk-yellow', 'active');
+                    platAtual = this.dataset.plat;
+                    filtrar();
+                });
+            });
+        });
+    </script>
+}

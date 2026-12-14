@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center align-items-center my-4">
+    <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+        <div class="mk-panel mk-panel-pink p-4 p-md-5 position-relative">
+            <div class="text-center mb-4">
+                <div class="d-inline-flex gap-1 mb-3">
+                    <span class="mk-brand-tile tile-1 fs-3">ADMIN</span>
+                    <span class="mk-brand-tile tile-2 fs-3">LOGIN</span>
+                </div>
+                <p class="fw-bold text-uppercase small mb-0" style="color: var(--mk-cyan);">
+                    Entre para gerenciar o catálogo de jogos e usuários
+                </p>
+            </div>
+
+            @if (ViewBag.Erro != null)
+            {
+                <div class="alert alert-mk-danger d-flex align-items-center gap-2 mb-4" role="alert">
+                    <i class="bi bi-exclamation-octagon-fill"></i>
+                    <div>@ViewBag.Erro</div>
+                </div>
+            }
+
+            <form asp-action="Login" method="post">
+                <div class="mb-3">
+                    <label for="email" class="form-label-mk">E-mail</label>
+                    <input type="email" id="email" name="email" class="form-control form-control-mk" placeholder="seu@email.com" required />
+                </div>
+
+                <div class="mb-4">
+                    <label for="senha" class="form-label-mk">Senha</label>
+                    <input type="password" id="senha" name="senha" class="form-control form-control-mk" placeholder="••••••••" required />
+                </div>
+
+                <button type="submit" class="btn btn-mk-yellow w-100 py-3 fs-6">
+                    <i class="bi bi-box-arrow-in-right"></i> Entrar no Sistema
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

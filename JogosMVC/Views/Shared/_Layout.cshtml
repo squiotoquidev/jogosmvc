@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - JogosMVC</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/JogosMVC.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="mk-confetti-bg"></div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-mk sticky-top py-3 mb-4">
+            <div class="container">
+                <a class="mk-brand-logo me-3" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="mk-brand-tile tile-1">JOGOS</span>
+                    <span class="mk-brand-tile tile-2">MVC</span>
+                    <span class="mk-brand-tile tile-3">+</span>
+                </a>
+
+                <button class="navbar-toggler border-2 border-warning rounded-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Alternar navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-lg-3 gap-2 mt-3 mt-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-mk" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-grid-fill me-1"></i> Vitrine
+                            </a>
+                        </li>
+                        @if (Context.Session.GetInt32("UsuarioId") != null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-mk" asp-controller="Jogos" asp-action="Index">
+                                    <i class="bi bi-joystick me-1"></i> Jogos
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-mk" asp-controller="Usuarios" asp-action="Index">
+                                    <i class="bi bi-people-fill me-1"></i> Usuários
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 mt-3 mt-lg-0">
+                        @if (Context.Session.GetInt32("UsuarioId") != null)
+                        {
+                            <span class="user-pill-mk">
+                                <i class="bi bi-person-fill"></i>
+                                <span>@Context.Session.GetString("UsuarioEmail")</span>
+                            </span>
+                            <a class="btn btn-mk-danger btn-sm" asp-controller="Conta" asp-action="Logout">
+                                <i class="bi bi-box-arrow-right"></i> Sair
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-mk-yellow btn-sm" asp-controller="Conta" asp-action="Login">
+                                <i class="bi bi-shield-lock-fill"></i> Área Admin
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container flex-grow-1">
+        <main role="main" class="pb-5">
+            @if (TempData["Sucesso"] != null)
+            {
+                <div class="alert alert-mk-success alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+                    <i class="bi bi-check-square-fill fs-5"></i>
+                    <div>@TempData["Sucesso"]</div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                </div>
+            }
+            @if (TempData["Erro"] != null)
+            {
+                <div class="alert alert-mk-danger alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+                    <i class="bi bi-exclamation-octagon-fill fs-5"></i>
+                    <div>@TempData["Erro"]</div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                </div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-mk py-4 mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2">
+                <span class="mk-sticker mk-sticker-pink py-1 px-2 fs-6">2026</span>
+                <span class="fw-bold text-uppercase">JogosMVC &bull; Catálogo Pop Arcade</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacidade</a>
+                <span class="mk-sticker mk-sticker-cyan py-1 px-2" style="font-size: 0.72rem;">ONLINE</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

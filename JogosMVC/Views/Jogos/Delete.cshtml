@@ -1,0 +1,39 @@
+﻿@model JogosMVC.Models.Jogo
+
+@{
+    ViewData["Title"] = "Excluir Jogo";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="mk-panel mk-panel-red p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="p-3" style="background-color: var(--mk-red); color: var(--mk-white); border: 2px solid #FFF;">
+                    <i class="bi bi-exclamation-triangle-fill fs-2"></i>
+                </div>
+                <div>
+                    <h2 class="text-white mb-0">Excluir Jogo</h2>
+                    <span class="mk-sticker mk-sticker-black py-1 px-2" style="font-size: 0.72rem;">AÇÃO IRREVERSÍVEL</span>
+                </div>
+            </div>
+
+            <p class="fw-bold text-white">Tem certeza de que deseja remover permanentemente este título do catálogo?</p>
+
+            <div class="p-3 mb-4" style="background-color: #000; border: 2px solid var(--mk-yellow);">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="mk-sticker mk-sticker-pink py-1 px-2">ID #@Model.Id</span>
+                    <span class="mk-sticker mk-sticker-cyan py-1 px-2">@Model.Plataforma</span>
+                </div>
+                <div class="fs-4 font-display text-white mt-2">@Model.Nome</div>
+            </div>
+
+            <form asp-action="Delete" method="post" class="d-flex gap-3">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-mk-danger">
+                    <i class="bi bi-trash-fill"></i> Confirmar Exclusão
+                </button>
+                <a class="btn btn-mk-ghost" asp-action="Index">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>

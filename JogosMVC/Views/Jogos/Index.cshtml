@@ -1,0 +1,66 @@
+﻿@model IEnumerable<JogosMVC.Models.Jogo>
+
+@{
+    ViewData["Title"] = "Administrar Jogos";
+}
+
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+    <div>
+        <span class="mk-sticker mk-sticker-pink mb-2 mk-tilt-left">PAINEL DE CONTROLE</span>
+        <h1 class="text-white mb-0">Administrar Jogos</h1>
+    </div>
+    <a class="btn btn-mk-yellow" asp-action="Create">
+        <i class="bi bi-plus-square-fill"></i> Novo Jogo
+    </a>
+</div>
+
+<div class="mk-panel overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-mk align-middle">
+            <thead>
+                <tr>
+                    <th style="width:95px">ID</th>
+                    <th>Nome do Jogo</th>
+                    <th>Plataforma</th>
+                    <th class="text-end" style="width:290px">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var jogo in Model)
+                {
+                    <tr>
+                        <td><span class="mk-sticker mk-sticker-black py-1 px-2">#@jogo.Id</span></td>
+                        <td class="fw-bold text-white fs-6">@jogo.Nome</td>
+                        <td>
+                            <span class="mk-sticker mk-sticker-cyan py-1 px-2" style="font-size: 0.75rem;">
+                                <i class="bi bi-joystick"></i> @jogo.Plataforma
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-2">
+                                <a class="btn btn-sm btn-mk-ghost" asp-action="Details" asp-route-id="@jogo.Id" title="Detalhes">
+                                    <i class="bi bi-eye-fill"></i> Detalhes
+                                </a>
+                                <a class="btn btn-sm btn-mk-cyan" asp-action="Edit" asp-route-id="@jogo.Id" title="Editar">
+                                    <i class="bi bi-pencil-fill"></i> Editar
+                                </a>
+                                <a class="btn btn-sm btn-mk-danger" asp-action="Delete" asp-route-id="@jogo.Id" title="Excluir">
+                                    <i class="bi bi-trash-fill"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="text-center py-5">
+                            <span class="mk-sticker mk-sticker-pink mb-2">VAZIO</span>
+                            <div class="fw-bold text-white">Nenhum jogo cadastrado no momento.</div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+﻿@model JogosMVC.Models.Usuario
+
+@{
+    ViewData["Title"] = "Editar Usuário";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="mb-4">
+            <a asp-action="Index" class="btn btn-mk-ghost btn-sm mb-3">
+                <i class="bi bi-arrow-left"></i> Voltar para lista
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <h1 class="text-white mb-0">Editar Usuário</h1>
+                <span class="mk-sticker mk-sticker-pink">#@Model.Id</span>
+            </div>
+        </div>
+
+        <div class="mk-panel mk-panel-pink p-4 p-md-5">
+            <form asp-action="Edit" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger fw-bold mb-3"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label-mk"></label>
+                    <input asp-for="Email" class="form-control form-control-mk" autocomplete="off" />
+                    <span asp-validation-for="Email" class="text-warning fw-bold small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Senha" class="form-label-mk">Nova senha</label>
+                    <input asp-for="Senha" type="password" class="form-control form-control-mk" autocomplete="new-password" placeholder="••••••••" />
+                    <div class="small fw-bold mt-2" style="color: var(--mk-cyan);">Deixe em branco para manter a senha atual.</div>
+                    <span asp-validation-for="Senha" class="text-warning fw-bold small"></span>
+                </div>
+
+                <div class="d-flex gap-3 pt-2">
+                    <button type="submit" class="btn btn-mk-yellow">
+                        <i class="bi bi-check-lg"></i> Salvar Alterações
+                    </button>
+                    <a class="btn btn-mk-ghost" asp-action="Index">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
